@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Coach &amp; Performance Hub — EsportsIQ India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=15" />
+</head>
+<body>
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-glow-teal"></div>
+    <div id="vanta-bg" class="vanta-layer"></div>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="crestGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#d5d9e0" />
+        <stop offset="48%" stop-color="#e01e37" />
+        <stop offset="100%" stop-color="#8f1122" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Floating Liquid Glass Navbar -->
+  <header class="site-header liquid-header" id="siteHeader">
+    <div class="container header-inner liquid-nav-shell">
+      <a href="/" class="brand">
+        <svg class="brand-crest" viewBox="0 0 46 42" fill="none">
+          <path d="M23 4.5L34 8.8V19.6C34 26.9 29.2 32.8 23 35.8C16.8 32.8 12 26.9 12 19.6V8.8L23 4.5Z" fill="#14090c" stroke="url(#crestGrad)" stroke-width="1.7" />
+          <path d="M17.2 23.2L23 13.5L28.8 23.2L23 20.2L17.2 23.2Z" fill="#ff3b56" />
+        </svg>
+        <div class="brand-wordmark">
+          <div class="brand-title">ESPORTS<span class="brand-iq">IQ</span></div>
+          <div class="brand-sub"><span class="brand-bar brand-bar-l"></span><span class="brand-india">INDIA</span><span class="brand-bar brand-bar-r"></span></div>
+        </div>
+      </a>
+
+      <nav class="nav-links liquid-nav-links" id="liquidNav">
+        <span class="nav-liquid-pill" id="navLiquidPill" aria-hidden="true"></span>
+        <a href="/">Home</a>
+        <a href="/player-dashboard">Player Dashboard</a>
+        <a href="/ai-coach" class="active">AI Coach</a>
+        <a href="/coach-strategy">Coach Strategy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="user-pill" id="userPill" hidden></span>
+        <a href="/login" class="btn-login" id="loginNavBtn">Log in</a>
+        <button class="btn-login" id="logoutBtn" hidden>Log out</button>
+        <a href="/coach-strategy" class="btn-claim">STRATEGY SUITE</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main dash-page-main">
+    <div class="container">
+      <div class="dash-page-header">
+        <div>
+          <div class="section-eyebrow">AI ENGINE ACTIVE · V2.4 · 6 SPECIALIST AGENTS</div>
+          <h1 class="section-title">ESPORTSIQ AI COACH &amp; PERFORMANCE HUB</h1>
+        </div>
+        <div class="cache-telemetry">
+          <button type="button" class="btn-secondary-glass" id="shareCardBtn" style="padding:10px 18px;font-size:13px">Share Verified Player Card</button>
+          <button type="button" class="btn-primary-gradient" id="runScrimReviewBtn" style="height:42px;padding:0 18px;font-size:13px">Run New Scrim Review</button>
+        </div>
+      </div>
+
+      <!-- Top 3 Summary Cards -->
+      <div class="ac-top-grid">
+        <div class="ops-card" style="border-color:rgba(224,30,55,0.45)">
+          <div class="section-eyebrow">PERFORMANCE TREND ALERT</div>
+          <h3 class="ops-title" style="color:#ff5d74;margin-bottom:8px">Zone 3 Early Miramar Rotations: +24% Placement Points</h3>
+          <p class="ops-desc" style="margin-bottom:10px">Moving 45s before zone boundary shrinks increases late-game compound hold probability from 48% to 72%.</p>
+          <span class="priority-pill">S+ Priority</span>
+        </div>
+
+        <div class="ops-card">
+          <div class="section-eyebrow">RECENT ENGAGEMENT EFFICIENCY</div>
+          <div class="skill-bars">
+            <div class="skill-bar-row">
+              <div class="skill-bar-head"><span>Recoil &amp; Spray Tracking</span><strong class="cherry-text">84% (+6% vs T1 Avg)</strong></div>
+              <div class="skill-track"><div class="skill-fill" style="width:84%"></div></div>
+            </div>
+            <div class="skill-bar-row">
+              <div class="skill-bar-head"><span>Entry Frag Success</span><strong>68% (12/18 fights)</strong></div>
+              <div class="skill-track"><div class="skill-fill" style="width:68%"></div></div>
+            </div>
+          </div>
+          <div class="mem-item" style="margin-top:12px">Critical area: Close-quarters vehicle spray tracking (Miramar Phase 2)</div>
+        </div>
+
+        <div class="ops-card">
+          <div class="section-eyebrow">SQUAD ROTATION &amp; TIMING SCORE</div>
+          <div class="skill-bars">
+            <div class="skill-bar-row">
+              <div class="skill-bar-head"><span>Rotation Timing</span><strong class="cherry-text">89/100 (Optimal)</strong></div>
+              <div class="skill-track"><div class="skill-fill" style="width:89%"></div></div>
+            </div>
+            <div class="skill-bar-row">
+              <div class="skill-bar-head"><span>Combat Survival Time</span><strong>21m 45s</strong></div>
+              <div class="skill-track"><div class="skill-fill" style="width:82%"></div></div>
+            </div>
+          </div>
+          <div class="mem-item" style="margin-top:12px">Next Goal: Reduce mid-game utility expenditure before Phase 5</div>
+        </div>
+      </div>
+
+      <!-- Bottom 3 Cards: Match Reviews, Training Plans, Verified Digital Player Card -->
+      <div class="ac-bottom-grid">
+        <div class="pd-panel">
+          <h3>Automated Match &amp; Scrim Reviews</h3>
+          <div class="memory-list">
+            <div class="mem-item"><strong>Phase 1 Drop · Pochinki Ridge:</strong> Safe loot, 100% survival probability.</div>
+            <div class="mem-item"><strong>Phase 2 · School Hill:</strong> 3 Finishes, 85% trade-frag. <em>Alert: 14s delayed entry cost 1 knock.</em></div>
+            <div class="mem-item"><strong>Phase 3 · Rozhok Bridge:</strong> Optimal rotation timing; avoided choke point.</div>
+            <div class="mem-item"><strong>Phase 5 · Military Base Hill:</strong> 2 Finishes · Placement #2.</div>
+          </div>
+        </div>
+
+        <div class="pd-panel">
+          <h3>Personalized Training Plans</h3>
+          <div class="training-list" id="acTrainingList"></div>
+        </div>
+
+        <div class="pd-panel" style="border-color:rgba(224,30,55,0.42)">
+          <h3>Verified Resume &amp; Digital Player Card</h3>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+            <img src="assets/player-main.jpg" alt="IND_Viper" style="width:56px;height:56px;border-radius:10px;object-fit:cover;border:1px solid #ff3b56" loading="lazy" decoding="async" />
+            <div>
+              <strong style="font-size:17px">IND_Viper</strong>
+              <div class="player-sub">UID: 5219487361 · GodLike Esports</div>
+              <div style="display:flex;gap:6px;margin-top:5px;flex-wrap:wrap">
+                <span class="tier-chip">Tier-1 Pro</span>
+                <span class="evidence-badge">Top 50 India IGL</span>
+              </div>
+            </div>
+          </div>
+          <div class="scrim-row"><span>Underdog Cup S4</span><strong>24 matches · 112 Pts · #3</strong></div>
+          <div class="scrim-row"><span>T1 Pro Scrims</span><strong>42 matches · 246 Pts · #1</strong></div>
+          <div class="scrim-row" style="border-bottom:none"><span>Skyesports Invitational</span><strong>12 matches · 74 Pts · #5</strong></div>
+        </div>
+      </div>
+
+      <!-- Interactive Multi-Agent Coach Chat + What-If Simulator -->
+      <section class="ai-coach-hub" style="padding:28px 0 10px;border-top:1px solid rgba(255,255,255,0.08)">
+        <div class="coach-tabs" role="tablist">
+          <button type="button" class="coach-tab active" data-ac-tab="chat">Multi-Agent Coach Chat</button>
+          <button type="button" class="coach-tab" data-ac-tab="whatif">What-If Simulator</button>
+        </div>
+
+        <div class="coach-panel active" id="ac-panel-chat">
+          <div class="chat-shell">
+            <div class="chat-prompts">
+              <div class="section-eyebrow">TRY A REQUEST</div>
+              <button type="button" class="prompt-chip" data-prompt="Why am I getting eliminated early in BGMI matches?">Early eliminations &amp; replay review</button>
+              <button type="button" class="prompt-chip" data-prompt="Build my weekly training plan to fix positioning">Weekly training plan</button>
+              <button type="button" class="prompt-chip" data-prompt="What if we rotated 45 seconds earlier in Erangel?">What-If earlier rotation</button>
+              <button type="button" class="prompt-chip" data-prompt="Prepare our Underdog Cup Season 4 tournament goals">Tournament prep goals</button>
+              <div class="chat-disclaimer">
+                <strong>Evidence Guarantee:</strong> Retrieves verified match records first and flags <em>"Needs video confirmation"</em> when stats alone cannot establish root cause.
+              </div>
+            </div>
+            <div class="chat-main">
+              <div class="chat-messages" id="coachChatMessages">
+                <div class="chat-msg assistant">
+                  <div class="chat-msg-head"><span class="agent-badge">Master Coach</span><span class="evidence-badge">6-Agent Orchestrator</span></div>
+                  <p>Ask about your BGMI telemetry, replay timestamps, weekly drills, or tournament preparation.</p>
+                </div>
+              </div>
+              <form class="chat-form" id="coachChatForm">
+                <input type="text" id="coachChatInput" placeholder="Ask your AI Coaching Staff..." required />
+                <button type="submit" class="btn-primary-gradient chat-send-btn">Send →</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="coach-panel" id="ac-panel-whatif">
+          <div class="ops-card">
+            <div class="ops-card-head">
+              <div><div class="section-eyebrow">HYPOTHETICAL DECISION EXPLORER</div><h3 class="ops-title">AI Coach — What-If Simulator</h3></div>
+              <span class="estimate-pill">Estimates Only · Not Guaranteed Outcomes</span>
+            </div>
+            <form id="whatIfForm">
+              <div class="whatif-controls">
+                <div class="form-group">
+                  <label for="whatIfScenario">Scenario</label>
+                  <select id="whatIfScenario" class="filter-select">
+                    <option value="earlier_rotation">What if our team rotated earlier?</option>
+                    <option value="defensive_play">What if we played more defensively?</option>
+                    <option value="support_focus">What if we improved buddy support &amp; revives?</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="whatIfRotation">Rotation Earlier By: <strong id="rotationValLabel">45s</strong></label>
+                  <input type="range" id="whatIfRotation" min="0" max="90" step="5" value="45" class="red-range" />
+                </div>
+                <button type="submit" class="btn-primary-gradient ingest-submit">Run Historical Estimate</button>
+              </div>
+            </form>
+            <div class="whatif-result" id="whatIfResult"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-row">
+        <a href="/" class="brand">
+          <svg class="brand-crest" viewBox="0 0 46 42" fill="none">
+            <path d="M23 4.5L34 8.8V19.6C34 26.9 29.2 32.8 23 35.8C16.8 32.8 12 26.9 12 19.6V8.8L23 4.5Z" fill="#14090c" stroke="url(#crestGrad)" stroke-width="1.7" />
+            <path d="M17.2 23.2L23 13.5L28.8 23.2L23 20.2L17.2 23.2Z" fill="#ff3b56" />
+          </svg>
+          <div class="brand-wordmark">
+            <div class="brand-title">ESPORTS<span class="brand-iq">IQ</span></div>
+            <div class="brand-sub"><span class="brand-bar brand-bar-l"></span><span class="brand-india">INDIA</span><span class="brand-bar brand-bar-r"></span></div>
+          </div>
+        </a>
+        <div class="footer-quick-nav">
+          <a href="/player-dashboard">Player Dashboard</a>
+          <a href="/live-intelligence">Live Match</a>
+          <a href="/ai-coach">AI Coach</a>
+          <a href="/coach-strategy">Coach Strategy</a>
+          <a href="/login">Login / Register</a>
+        </div>
+      </div>
+      <nav class="footer-legal-links" aria-label="Legal and Policy Links">
+        <a href="https://terms.krafton.com/en/terms_of_service/bgmi" target="_blank" rel="noopener noreferrer">TERMS OF SERVICE</a>
+        <a href="https://terms.krafton.com/en/privacy_policy/bgmi" target="_blank" rel="noopener noreferrer">PRIVACY POLICY</a>
+        <a href="https://terms.krafton.com/en/rules_of_conduct/bgmi" target="_blank" rel="noopener noreferrer">RULES OF CONDUCT</a>
+        <a href="https://terms.krafton.com/en/content_creation_guideline/bgmi" target="_blank" rel="noopener noreferrer">CONTENT CREATION GUIDELINE</a>
+        <a href="https://terms.krafton.com/en/home_terms_of_service/bgmi" target="_blank" rel="noopener noreferrer">HOME TERMS OF SERVICE</a>
+        <a href="https://terms.krafton.com/en/wow_terms_of_service/bgmi" target="_blank" rel="noopener noreferrer">WOW TERMS OF SERVICE</a>
+        <a href="https://terms.krafton.com/en/official_community_privacy/bgmi" target="_blank" rel="noopener noreferrer">OFFICIAL COMMUNITY POLICY</a>
+      </nav>
+      <div class="footer-copyright">
+        <p>© 2026 KRAFTON, Inc. All rights reserved.</p>
+        <p class="footer-independent">EsportsIQ India is an independent esports intelligence platform and is not affiliated with or endorsed by KRAFTON, Inc.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookie Notice" hidden>
+    <div class="cookie-inner">
+      <p>This website uses cookies for site navigation, analysis, and marketing. Please visit our <a href="https://terms.krafton.com/en/privacy_policy/bgmi" target="_blank" rel="noopener noreferrer">Privacy Policy</a> to learn more.</p>
+      <div class="cookie-actions">
+        <button type="button" class="btn-secondary-glass cookie-btn" id="cookieDismissBtn">Close</button>
+        <button type="button" class="btn-primary-gradient cookie-accept-btn" id="cookieAcceptBtn">Accept</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/vendor/three/three.min.js"></script>
+  <script src="/vendor/vanta/vanta.net.min.js"></script>
+  <script src="shared.js?v=15"></script>
+  <script src="ai-coach.js?v=7"></script>
+</body>
+</html>

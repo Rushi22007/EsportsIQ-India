@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Match Intelligence — EsportsIQ India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=15" />
+</head>
+<body>
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-glow-teal"></div>
+    <div id="vanta-bg" class="vanta-layer"></div>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="crestGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#d5d9e0" />
+        <stop offset="48%" stop-color="#e01e37" />
+        <stop offset="100%" stop-color="#8f1122" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Floating Liquid Glass Navbar -->
+  <header class="site-header liquid-header" id="siteHeader">
+    <div class="container header-inner liquid-nav-shell">
+      <a href="/" class="brand">
+        <svg class="brand-crest" viewBox="0 0 46 42" fill="none">
+          <path d="M23 4.5L34 8.8V19.6C34 26.9 29.2 32.8 23 35.8C16.8 32.8 12 26.9 12 19.6V8.8L23 4.5Z" fill="#14090c" stroke="url(#crestGrad)" stroke-width="1.7" />
+          <path d="M17.2 23.2L23 13.5L28.8 23.2L23 20.2L17.2 23.2Z" fill="#ff3b56" />
+        </svg>
+        <div class="brand-wordmark">
+          <div class="brand-title">ESPORTS<span class="brand-iq">IQ</span></div>
+          <div class="brand-sub"><span class="brand-bar brand-bar-l"></span><span class="brand-india">INDIA</span><span class="brand-bar brand-bar-r"></span></div>
+        </div>
+      </a>
+
+      <nav class="nav-links liquid-nav-links" id="liquidNav">
+        <span class="nav-liquid-pill" id="navLiquidPill" aria-hidden="true"></span>
+        <a href="/">Home</a>
+        <a href="/player-dashboard">Player Dashboard</a>
+        <a href="/live-intelligence" class="active">Live Match</a>
+        <a href="/ai-coach">AI Coach</a>
+        <a href="/coach-strategy">Coach Strategy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="user-pill" id="userPill" hidden></span>
+        <a href="/login" class="btn-login" id="loginNavBtn">Log in</a>
+        <button class="btn-login" id="logoutBtn" hidden>Log out</button>
+        <a href="/ai-coach" class="btn-claim">AI COACH</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main dash-page-main">
+    <div class="container">
+      <div class="dash-page-header">
+        <div>
+          <div class="section-eyebrow">BGMI LINKING · CONSENT-FIRST SCREEN CAPTURE · OCR + SSE LIVE UPDATES</div>
+          <h1 class="section-title">LIVE MATCH INTELLIGENCE</h1>
+          <p class="section-subtitle">
+            Connect your BGMI Player ID, approve Android MediaProjection or PC Screen Mirroring consent, stream HUD telemetry frames with confidence validation, and generate a verified post-match report.
+          </p>
+        </div>
+        <div class="cache-telemetry">
+          <span class="telemetry-pill" id="liveSessionBadge">Session: Idle</span>
+          <span class="telemetry-pill" id="liveConsentBadge">Consent: Not Granted</span>
+        </div>
+      </div>
+
+      <!-- Step 1 & 2: BGMI Linking + Capture Method & Consent -->
+      <div class="ops-grid" style="margin-top:0;margin-bottom:22px">
+        <div class="pd-panel">
+          <h3>1. Connect BGMI Player ID</h3>
+          <p class="ops-desc">Link your official BGMI numeric UID so live sessions and post-match reports attach to your verified profile.</p>
+          <form id="linkBgmiForm" class="modal-form">
+            <div class="ingest-row" style="grid-template-columns:1fr 1fr auto">
+              <input type="text" id="bgmiUidInput" placeholder="BGMI UID (e.g. 5219487361)" value="5219487361" required />
+              <input type="text" id="bgmiIgnInput" placeholder="In-Game Name" value="IND_Slayer" required />
+              <button type="submit" class="btn-primary-gradient ingest-submit">Link BGMI ID</button>
+            </div>
+          </form>
+          <div id="linkedBgmiStatus" class="mem-item" style="margin-top:12px">
+            Sign in at <a href="/login" style="color:#ff5d74">/login</a> (or click Quick Demo Sign-In below) to start a live capture session.
+          </div>
+          <button type="button" class="btn-secondary-glass" id="quickDemoAuthBtn" style="margin-top:10px;padding:8px 16px;font-size:12px">
+            Quick Sign In as Demo Player (IND_Slayer)
+          </button>
+        </div>
+
+        <div class="pd-panel">
+          <h3>2. Choose Capture Method &amp; Permission</h3>
+          <div class="filter-group" style="margin-bottom:12px">
+            <select id="captureSourceSelect" class="filter-select" style="flex:1">
+              <option value="android_mediaprojection">Android Companion App (MediaProjection)</option>
+              <option value="pc_mirroring">PC Screen Mirroring Agent</option>
+            </select>
+            <button type="button" class="btn-primary-gradient ingest-submit" id="startSessionBtn">Start Session</button>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn-secondary-glass" id="grantConsentBtn" style="padding:9px 16px;font-size:12.5px" disabled>Grant Screen Permission (Yes)</button>
+            <button type="button" class="btn-secondary-glass" id="denyConsentBtn" style="padding:9px 16px;font-size:12.5px" disabled>Deny Permission (No)</button>
+            <button type="button" class="btn-secondary-glass" id="stopSessionBtn" style="padding:9px 16px;font-size:12.5px" disabled>Stop &amp; Generate Report</button>
+          </div>
+          <div id="permissionInstructions" class="mem-item" style="margin-top:12px" hidden></div>
+        </div>
+      </div>
+
+      <!-- Step 3 & 4: Frame Ingestion + Confidence Validation + Live SSE Stream -->
+      <div class="ac-bottom-grid" style="grid-template-columns:1fr 1.2fr 1fr">
+        <div class="pd-panel">
+          <h3>3. Sample &amp; Transmit HUD Frames</h3>
+          <p class="ops-desc">Simulates compressed frame transmission to the OCR/OpenCV pipeline. Frames below 75% confidence are marked <strong>Unknown / Insufficient Data</strong>.</p>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <button type="button" class="btn-primary-gradient ingest-submit" id="sendReliableFrameBtn" disabled>
+              Send Verified HUD Frame (91% Conf.)
+            </button>
+            <button type="button" class="btn-secondary-glass" id="sendLowConfFrameBtn" style="padding:10px 16px;font-size:12.5px" disabled>
+              Send Blurry Frame (42% Conf. → Insufficient Data)
+            </button>
+          </div>
+          <div class="status-grid" style="margin-top:14px">
+            <div class="sys-stat"><span class="sys-label">Verified Kills</span><strong class="sys-val" id="liveKillsVal">—</strong></div>
+            <div class="sys-stat"><span class="sys-label">HUD Health %</span><strong class="sys-val" id="liveHpVal">—</strong></div>
+          </div>
+        </div>
+
+        <div class="pd-panel">
+          <h3>4. Live Event Timeline (SSE Stream)</h3>
+          <div id="liveEventsFeed" class="memory-list" style="max-height:270px;overflow-y:auto">
+            <div class="mem-item">Waiting for live capture session…</div>
+          </div>
+        </div>
+
+        <div class="pd-panel">
+          <h3>5. Post-Match Report</h3>
+          <div id="postMatchReportBox" class="memory-list">
+            <div class="mem-item">Stop an active capture session to revoke consent and generate the final post-match report.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-row">
+        <a href="/" class="brand">
+          <svg class="brand-crest" viewBox="0 0 46 42" fill="none">
+            <path d="M23 4.5L34 8.8V19.6C34 26.9 29.2 32.8 23 35.8C16.8 32.8 12 26.9 12 19.6V8.8L23 4.5Z" fill="#14090c" stroke="url(#crestGrad)" stroke-width="1.7" />
+            <path d="M17.2 23.2L23 13.5L28.8 23.2L23 20.2L17.2 23.2Z" fill="#ff3b56" />
+          </svg>
+          <div class="brand-wordmark">
+            <div class="brand-title">ESPORTS<span class="brand-iq">IQ</span></div>
+            <div class="brand-sub"><span class="brand-bar brand-bar-l"></span><span class="brand-india">INDIA</span><span class="brand-bar brand-bar-r"></span></div>
+          </div>
+        </a>
+        <div class="footer-quick-nav">
+          <a href="/player-dashboard">Player Dashboard</a>
+          <a href="/live-intelligence">Live Match</a>
+          <a href="/ai-coach">AI Coach</a>
+          <a href="/coach-strategy">Coach Strategy</a>
+          <a href="/login">Login / Register</a>
+        </div>
+      </div>
+      <nav class="footer-legal-links" aria-label="Legal and Policy Links">
+        <a href="https://terms.krafton.com/en/terms_of_service/bgmi" target="_blank" rel="noopener noreferrer">TERMS OF SERVICE</a>
+        <a href="https://terms.krafton.com/en/privacy_policy/bgmi" target="_blank" rel="noopener noreferrer">PRIVACY POLICY</a>
+        <a href="https://terms.krafton.com/en/rules_of_conduct/bgmi" target="_blank" rel="noopener noreferrer">RULES OF CONDUCT</a>
+        <a href="https://terms.krafton.com/en/content_creation_guideline/bgmi" target="_blank" rel="noopener noreferrer">CONTENT CREATION GUIDELINE</a>
+        <a href="https://terms.krafton.com/en/home_terms_of_service/bgmi" target="_blank" rel="noopener noreferrer">HOME TERMS OF SERVICE</a>
+        <a href="https://terms.krafton.com/en/wow_terms_of_service/bgmi" target="_blank" rel="noopener noreferrer">WOW TERMS OF SERVICE</a>
+        <a href="https://terms.krafton.com/en/official_community_privacy/bgmi" target="_blank" rel="noopener noreferrer">OFFICIAL COMMUNITY POLICY</a>
+      </nav>
+      <div class="footer-copyright">
+        <p>© 2026 KRAFTON, Inc. All rights reserved.</p>
+        <p class="footer-independent">EsportsIQ India is an independent esports intelligence platform and is not affiliated with or endorsed by KRAFTON, Inc.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookie Notice" hidden>
+    <div class="cookie-inner">
+      <p>This website uses cookies for site navigation, analysis, and marketing. Please visit our <a href="https://terms.krafton.com/en/privacy_policy/bgmi" target="_blank" rel="noopener noreferrer">Privacy Policy</a> to learn more.</p>
+      <div class="cookie-actions">
+        <button type="button" class="btn-secondary-glass cookie-btn" id="cookieDismissBtn">Close</button>
+        <button type="button" class="btn-primary-gradient cookie-accept-btn" id="cookieAcceptBtn">Accept</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/vendor/three/three.min.js"></script>
+  <script src="/vendor/vanta/vanta.net.min.js"></script>
+  <script src="shared.js?v=15"></script>
+  <script src="live-intelligence.js?v=8"></script>
+</body>
+</html>

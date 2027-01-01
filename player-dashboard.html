@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Player Dashboard — EsportsIQ India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=15" />
+</head>
+<body>
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-glow-teal"></div>
+    <div id="vanta-bg" class="vanta-layer"></div>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="crestGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#d5d9e0" />
+        <stop offset="48%" stop-color="#e01e37" />
+        <stop offset="100%" stop-color="#8f1122" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Floating Liquid Glass Navbar -->
+  <header class="site-header liquid-header" id="siteHeader">
+    <div class="container header-inner liquid-nav-shell">
+      <a href="/" class="brand">
+        <svg class="brand-crest" viewBox="0 0 46 42" fill="none">
+          <path d="M23 4.5L34 8.8V19.6C34 26.9 29.2 32.8 23 35.8C16.8 32.8 12 26.9 12 19.6V8.8L23 4.5Z" fill="#14090c" stroke="url(#crestGrad)" stroke-width="1.7" />
+          <path d="M17.2 23.2L23 13.5L28.8 23.2L23 20.2L17.2 23.2Z" fill="#ff3b56" />
+        </svg>
+        <div class="brand-wordmark">
+          <div class="brand-title">ESPORTS<span class="brand-iq">IQ</span></div>
+          <div class="brand-sub"><span class="brand-bar brand-bar-l"></span><span class="brand-india">INDIA</span><span class="brand-bar brand-bar-r"></span></div>
+        </div>
+      </a>
+
+      <nav class="nav-links liquid-nav-links" id="liquidNav">
+        <span class="nav-liquid-pill" id="navLiquidPill" aria-hidden="true"></span>
+        <a href="/">Home</a>
+        <a href="/player-dashboard" class="active">Player Dashboard</a>
+        <a href="/live-intelligence">Live Match</a>
+        <a href="/ai-coach">AI Coach</a>
+        <a href="/coach-strategy">Coach Strategy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="user-pill" id="userPill" hidden></span>
+        <a href="/login" class="btn-login" id="loginNavBtn">Log in</a>
+        <button class="btn-login" id="logoutBtn" hidden>Log out</button>
+        <a href="/ai-coach" class="btn-claim">OPEN AI COACH</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main dash-page-main">
+    <div class="container">
+      <div class="dash-page-header">
+        <div>
+          <div class="section-eyebrow">LIVE TELEMETRY CONNECTED</div>
+          <h1 class="section-title">PLAYER DASHBOARD</h1>
+        </div>
+        <div class="cache-telemetry">
+          <a href="/ai-coach" class="btn-secondary-glass" style="padding:10px 18px;text-decoration:none;color:#f5f6f8;font-size:13px">AI Coach Hub →</a>
+          <a href="/coach-strategy" class="btn-secondary-glass" style="padding:10px 18px;text-decoration:none;color:#f5f6f8;font-size:13px">Strategy Suite →</a>
+        </div>
+      </div>
+
+      <!-- Top Banner: Athlete Card + 6 KPIs -->
+      <div class="pd-banner">
+        <div class="pd-hero-card">
+          <div class="pd-hero-left">
+            <img src="assets/player-main.jpg" alt="IND_Viper" class="pd-avatar-lg" loading="lazy" decoding="async" />
+            <div>
+              <h2 style="font-size:24px;font-weight:800;margin-bottom:2px">IND_Viper</h2>
+              <div class="player-sub">Character Name: VIPER · UID: 5219487361 · GodLike Esports</div>
+              <div class="player-sub" style="margin-top:4px">In-Game Leader (IGL) / Assaulter</div>
+              <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+                <span class="tier-chip">Active Status: Ready for Scrim Season 4</span>
+                <span class="evidence-badge">BGMI Verified</span>
+              </div>
+            </div>
+          </div>
+          <div class="priority-pill">TIER-1 ATHLETE</div>
+        </div>
+
+        <div class="pd-kpi-grid">
+          <div class="pd-kpi"><span>K/D Ratio</span><strong class="cherry-text">4.82</strong><small>Top 1.5% · +0.34 this week</small></div>
+          <div class="pd-kpi"><span>Finish Contribution</span><strong>34.2%</strong><small>Squad Entry Lead</small></div>
+          <div class="pd-kpi"><span>Avg. Survival Time</span><strong>21m 45s</strong><small>Late Game Specialist</small></div>
+          <div class="pd-kpi"><span>Avg. Damage / Match</span><strong class="cherry-text">942</strong><small>S+ Tier</small></div>
+          <div class="pd-kpi"><span>Headshot %</span><strong>28.4%</strong><small>Aim Precision</small></div>
+          <div class="pd-kpi"><span>Clutch Rating</span><strong>94/100</strong><small>Elite Clutch Factor</small></div>
+        </div>
+      </div>
+
+      <!-- Middle 3-Column Analytics Grid -->
+      <div class="pd-main-grid">
+        <!-- Skill Matrix Radar -->
+        <div class="pd-panel">
+          <h3>Skill Matrix (Radar Chart)</h3>
+          <svg viewBox="-26 0 292 205" style="width:100%;height:auto;display:block">
+            <g fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="0.9">
+              <polygon points="120,24 195,78 166,164 74,164 45,78" />
+              <polygon points="120,48 172,86 152,146 88,146 68,86" />
+              <polygon points="120,72 148,94 138,128 102,128 92,94" />
+              <line x1="120" y1="104" x2="120" y2="24" />
+              <line x1="120" y1="104" x2="195" y2="78" />
+              <line x1="120" y1="104" x2="166" y2="164" />
+              <line x1="120" y1="104" x2="74" y2="164" />
+              <line x1="120" y1="104" x2="45" y2="78" />
+            </g>
+            <polygon points="120,30 189,80 158,154 81,152 51,81" fill="rgba(217,30,54,0.28)" stroke="#ff3b56" stroke-width="2" />
+            <g fill="#f5f6f8" font-size="10" font-family="Inter,sans-serif" font-weight="600">
+              <text x="120" y="15" text-anchor="middle">Aim 92</text>
+              <text x="202" y="80" text-anchor="start">Positioning 96</text>
+              <text x="172" y="182" text-anchor="middle">Survival 88</text>
+              <text x="68" y="182" text-anchor="middle">Resources 85</text>
+              <text x="38" y="80" text-anchor="end">Synergy 94</text>
+            </g>
+          </svg>
+          <div class="mem-item" style="margin-top:10px">
+            <strong>AI Coach Insight:</strong> Zone 3 Miramar rotation timing is top-tier. Focus on early utility management during mid-game compound fights.
+          </div>
+        </div>
+
+        <!-- Spatiotemporal Telemetry Map -->
+        <div class="pd-panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px">
+            <h3 style="margin-bottom:0">Spatiotemporal Telemetry</h3>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="fb-star active" data-pd-map="Erangel">Erangel</button>
+              <button type="button" class="fb-star" data-pd-map="Miramar">Miramar</button>
+              <button type="button" class="fb-star" data-pd-map="Sanhok">Sanhok</button>
+            </div>
+          </div>
+          <div class="pd-map-box">
+            <img src="assets/erangel-heatmap.jpg" alt="Erangel Telemetry Map" loading="lazy" decoding="async" />
+            <div class="map-overlay-tag" style="top:14px;left:14px" id="mapZoneLabel">Pochinki / School Ridge · Drop Survivability: 83%</div>
+            <div class="map-overlay-tag" style="bottom:14px;right:14px">Phase 1 → Phase 4 Rotation Hotspots</div>
+          </div>
+        </div>
+
+        <!-- Recent Scrims + Career Growth -->
+        <div class="pd-panel">
+          <h3>Recent Scrims &amp; Match Performance</h3>
+          <div class="scrim-row">
+            <div><strong>Match #382</strong><div class="player-sub">Erangel Scrim · 14 Squad Finishes</div></div>
+            <div style="text-align:right"><strong>#2</strong> <span class="mvp-pill">MVP</span></div>
+          </div>
+          <div class="scrim-row">
+            <div><strong>Match #381</strong><div class="player-sub">Miramar Scrim · 9 Squad Finishes</div></div>
+            <div style="text-align:right"><strong>#4</strong></div>
+          </div>
+          <div class="scrim-row" style="border-bottom:none">
+            <div><strong>Match #380</strong><div class="player-sub">Erangel Scrim · 18 Squad Finishes</div></div>
+            <div style="text-align:right"><strong>#1</strong> <span class="mvp-pill">MVP</span></div>
+          </div>
+
+          <h3 style="margin-top:18px">Career Growth &amp; Progression</h3>
+          <div class="skill-bar-row">
+            <div class="skill-bar-head"><span>Next Milestone: Tier-1 Elite Master</span><strong class="cherry-text">92%</strong></div>
+            <div class="skill-track"><div class="skill-fill" style="width:92%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verified Indian BGMI Leaderboard (Debounced Search, Redis Cache, Pagination, Optimistic UI) -->
+      <section id="leaderboards" style="padding-top:18px">
+        <div class="section-header-row">
+          <div>
+            <div class="section-eyebrow">VERIFIED RANKINGS &amp; SCOUT DISCOVERY</div>
+            <h2 class="section-title">Indian BGMI Leaderboard</h2>
+          </div>
+          <div class="cache-telemetry" id="cacheTelemetry" aria-live="polite">
+            <span class="telemetry-pill" id="cacheBadge">Cache: —</span>
+            <span class="telemetry-pill" id="latencyBadge">Latency: —</span>
+            <span class="telemetry-pill" id="instanceBadge">Node: —</span>
+          </div>
+        </div>
+
+        <div class="lb-toolbar">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6" />
+              <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <input type="search" id="playerSearch" placeholder="Search IGN, team, or city (debounced 300ms)..." autocomplete="off" />
+            <span class="debounce-indicator" id="debounceIndicator" hidden>Debouncing…</span>
+            <button type="button" class="search-clear" id="searchClear" hidden>&times;</button>
+          </div>
+          <div class="filter-group">
+            <select id="tierFilter" class="filter-select">
+              <option value="All">All Tiers</option>
+              <option value="Tier 1 PRO">Tier 1 PRO</option>
+              <option value="Tier 2">Tier 2</option>
+              <option value="Underdog">Underdog</option>
+            </select>
+            <select id="mapFilter" class="filter-select">
+              <option value="All">All Maps</option>
+              <option value="Erangel">Erangel</option>
+              <option value="Miramar">Miramar</option>
+              <option value="Sanhok">Sanhok</option>
+              <option value="Vikendi">Vikendi</option>
+            </select>
+            <button type="button" class="btn-skeleton-demo" id="reloadSkeletonBtn">Preview Skeleton</button>
+          </div>
+        </div>
+
+        <div class="lb-card">
+          <div class="lb-table-wrap">
+            <table class="lb-table" id="lbTable">
+              <thead>
+                <tr>
+                  <th>Rank</th><th>Player</th><th>Team &amp; Role</th><th>Tier</th><th>Map</th>
+                  <th class="num-col">K/D</th><th class="num-col">Finish %</th><th class="num-col">Points</th><th class="action-col">Track</th>
+                </tr>
+              </thead>
+              <tbody id="lbBody"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="lbEmptyState" hidden>
+            <div class="empty-icon">🔍</div>
+            <h3>No matching players found</h3>
+            <p id="lbEmptyText">Try clearing your search query or resetting filters.</p>
+            <button type="button" class="btn-secondary-glass" id="resetFiltersBtn">Reset All Filters</button>
+          </div>
+
+          <div class="lb-pagination">
+            <div class="page-summary" id="pageSummary">Showing 0–0 of 0 players</div>
+            <div class="page-controls" id="pageControls"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Async Job Queue & Live Infrastructure Status -->
+      <section class="ops-grid" id="system-ops">
+        <div class="ops-card">
+          <div class="ops-card-head">
+            <div><div class="section-eyebrow">ASYNC WORKER QUEUE</div><h3 class="ops-title">Queue Match Telemetry Ingestion</h3></div>
+            <span class="status-dot-pill">Idempotent</span>
+          </div>
+          <form class="ingest-form" id="ingestForm">
+            <div class="ingest-row">
+              <select id="ingestMap" class="filter-select"><option value="Erangel">Erangel</option><option value="Miramar">Miramar</option><option value="Sanhok">Sanhok</option></select>
+              <input type="number" id="ingestKills" min="0" max="40" value="11" />
+              <input type="number" id="ingestPlacement" min="1" max="25" value="2" />
+              <button type="submit" class="btn-primary-gradient ingest-submit">Queue Job</button>
+            </div>
+          </form>
+          <div class="job-status-box" id="jobStatusBox" hidden>
+            <div class="job-status-line"><span class="job-pill" id="jobStatusPill">queued</span><span class="job-id" id="jobIdText"></span></div>
+            <div class="job-result" id="jobResultText"></div>
+          </div>
+        </div>
+
+        <div class="ops-card">
+          <div class="ops-card-head">
+            <div><div class="section-eyebrow">RELIABILITY &amp; SECURITY</div><h3 class="ops-title">Live Infrastructure Status</h3></div>
+            <button type="button" class="refresh-status-btn" id="refreshStatusBtn">Refresh</button>
+          </div>
+          <div class="status-grid">
+            <div class="sys-stat"><span class="sys-label">Cache Backend</span><strong class="sys-val" id="sysCache">Loading…</strong></div>
+            <div class="sys-stat"><span class="sys-label">Password Hash</span><strong class="sys-val">Argon2id</strong></div>
+            <div class="sys-stat"><span class="sys-label">AI Circuit Breaker</span><strong class="sys-val" id="sysBreaker">CLOSED</strong></div>
+            <div class="sys-stat"><span class="sys-label">Queue Depth</span><strong class="sys-val" id="sysQueue">0</strong></div>
+            <div class="sys-stat"><span class="sys-label">API Timeout</span><strong class="sys-val" id="sysTimeout">8000ms</strong></div>
+            <div class="sys-stat"><span class="sys-label">SQL Protection</span><strong class="sys-val">Prepared Stmts</strong></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-row">
+        <a href="/" class="brand">
+          <svg class="brand-crest" viewBox="0 0 46 42" fill="none">
+            <path d="M23 4.5L34 8.8V19.6C34 26.9 29.2 32.8 23 35.8C16.8 32.8 12 26.9 12 19.6V8.8L23 4.5Z" fill="#14090c" stroke="url(#crestGrad)" stroke-width="1.7" />
+            <path d="M17.2 23.2L23 13.5L28.8 23.2L23 20.2L17.2 23.2Z" fill="#ff3b56" />
+          </svg>
+          <div class="brand-wordmark">
+            <div class="brand-title">ESPORTS<span class="brand-iq">IQ</span></div>
+            <div class="brand-sub"><span class="brand-bar brand-bar-l"></span><span class="brand-india">INDIA</span><span class="brand-bar brand-bar-r"></span></div>
+          </div>
+        </a>
+        <div class="footer-quick-nav">
+          <a href="/player-dashboard">Player Dashboard</a>
+          <a href="/live-intelligence">Live Match</a>
+          <a href="/ai-coach">AI Coach</a>
+          <a href="/coach-strategy">Coach Strategy</a>
+          <a href="/login">Login / Register</a>
+        </div>
+      </div>
+      <nav class="footer-legal-links" aria-label="Legal and Policy Links">
+        <a href="https://terms.krafton.com/en/terms_of_service/bgmi" target="_blank" rel="noopener noreferrer">TERMS OF SERVICE</a>
+        <a href="https://terms.krafton.com/en/privacy_policy/bgmi" target="_blank" rel="noopener noreferrer">PRIVACY POLICY</a>
+        <a href="https://terms.krafton.com/en/rules_of_conduct/bgmi" target="_blank" rel="noopener noreferrer">RULES OF CONDUCT</a>
+        <a href="https://terms.krafton.com/en/content_creation_guideline/bgmi" target="_blank" rel="noopener noreferrer">CONTENT CREATION GUIDELINE</a>
+        <a href="https://terms.krafton.com/en/home_terms_of_service/bgmi" target="_blank" rel="noopener noreferrer">HOME TERMS OF SERVICE</a>
+        <a href="https://terms.krafton.com/en/wow_terms_of_service/bgmi" target="_blank" rel="noopener noreferrer">WOW TERMS OF SERVICE</a>
+        <a href="https://terms.krafton.com/en/official_community_privacy/bgmi" target="_blank" rel="noopener noreferrer">OFFICIAL COMMUNITY POLICY</a>
+      </nav>
+      <div class="footer-copyright">
+        <p>© 2026 KRAFTON, Inc. All rights reserved.</p>
+        <p class="footer-independent">EsportsIQ India is an independent esports intelligence platform and is not affiliated with or endorsed by KRAFTON, Inc.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookie Notice" hidden>
+    <div class="cookie-inner">
+      <p>This website uses cookies for site navigation, analysis, and marketing. Please visit our <a href="https://terms.krafton.com/en/privacy_policy/bgmi" target="_blank" rel="noopener noreferrer">Privacy Policy</a> to learn more.</p>
+      <div class="cookie-actions">
+        <button type="button" class="btn-secondary-glass cookie-btn" id="cookieDismissBtn">Close</button>
+        <button type="button" class="btn-primary-gradient cookie-accept-btn" id="cookieAcceptBtn">Accept</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/vendor/three/three.min.js"></script>
+  <script src="/vendor/vanta/vanta.net.min.js"></script>
+  <script src="shared.js?v=15"></script>
+  <script src="player-dashboard.js?v=7"></script>
+</body>
+</html>

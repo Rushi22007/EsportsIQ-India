@@ -1,0 +1,35 @@
+{
+  "name": "esportsiq-india",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EsportsIQ India — Full-stack BGMI esports intelligence platform with Argon2id auth, RBAC, Redis caching, rate limiting, idempotency, job queue, circuit breaker, load balancer, automated backups, GSAP, and Vanta.js",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test tests/api.test.js",
+    "backup": "powershell -ExecutionPolicy Bypass -File scripts/backup.ps1",
+    "backup:sh": "bash scripts/backup.sh"
+  },
+  "dependencies": {
+    "@sketchfab/viewer-api": "^1.12.1",
+    "@splinetool/runtime": "^2.0.259",
+    "argon2": "^0.41.1",
+    "compression": "^1.7.5",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "gsap": "^3.12.7",
+    "helmet": "^8.0.0",
+    "ioredis": "^5.4.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.3",
+    "three": "^0.134.0",
+    "vanta": "^0.5.24",
+    "zod": "^3.24.1"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

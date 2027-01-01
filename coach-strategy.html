@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coach &amp; Captain Strategy Suite — EsportsIQ India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=15" />
+</head>
+<body>
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-glow-teal"></div>
+    <div id="vanta-bg" class="vanta-layer"></div>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="crestGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#d5d9e0" />
+        <stop offset="48%" stop-color="#e01e37" />
+        <stop offset="100%" stop-color="#8f1122" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Floating Liquid Glass Navbar -->
+  <header class="site-header liquid-header" id="siteHeader">
+    <div class="container header-inner liquid-nav-shell">
+      <a href="/" class="brand">
+        <svg class="brand-crest" viewBox="0 0 46 42" fill="none">
+          <path d="M23 4.5L34 8.8V19.6C34 26.9 29.2 32.8 23 35.8C16.8 32.8 12 26.9 12 19.6V8.8L23 4.5Z" fill="#14090c" stroke="url(#crestGrad)" stroke-width="1.7" />
+          <path d="M17.2 23.2L23 13.5L28.8 23.2L23 20.2L17.2 23.2Z" fill="#ff3b56" />
+        </svg>
+        <div class="brand-wordmark">
+          <div class="brand-title">ESPORTS<span class="brand-iq">IQ</span></div>
+          <div class="brand-sub"><span class="brand-bar brand-bar-l"></span><span class="brand-india">INDIA</span><span class="brand-bar brand-bar-r"></span></div>
+        </div>
+      </a>
+
+      <nav class="nav-links liquid-nav-links" id="liquidNav">
+        <span class="nav-liquid-pill" id="navLiquidPill" aria-hidden="true"></span>
+        <a href="/">Home</a>
+        <a href="/player-dashboard">Player Dashboard</a>
+        <a href="/ai-coach">AI Coach</a>
+        <a href="/coach-strategy" class="active">Coach Strategy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="user-pill" id="userPill" hidden></span>
+        <a href="/login" class="btn-login" id="loginNavBtn">Log in</a>
+        <button class="btn-login" id="logoutBtn" hidden>Log out</button>
+        <button type="button" class="btn-claim" id="saveStratBtn">SAVE STRAT</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main dash-page-main">
+    <div class="container">
+      <div class="dash-page-header">
+        <div>
+          <div class="section-eyebrow">COACHING SUITE · TIER-1 STRATEGY · COACH_MAMBA</div>
+          <h1 class="section-title">COACH &amp; CAPTAIN STRATEGY SUITE</h1>
+        </div>
+        <div class="cache-telemetry">
+          <button type="button" class="btn-secondary-glass" id="shareStratBtn" style="padding:10px 18px;font-size:13px">Share with Squad</button>
+        </div>
+      </div>
+
+      <!-- 3-Column Strategy Workspace -->
+      <div class="strat-grid">
+        <!-- Left: Strategy Notebook + Match Telemetry Comparison -->
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div class="pd-panel">
+            <h3>Strategy Notebook &amp; Session Info</h3>
+            <div class="mem-item">
+              <strong>Current Strat: Phase 3 Compound Split (Erangel)</strong>
+              <p class="player-sub" style="margin-top:4px">Hold Compound 3A East Ridge with a 2:2 split formation.</p>
+            </div>
+            <div class="replay-subhead">Role Assignment</div>
+            <ul class="replay-list">
+              <li><strong>IND_Viper (IGL):</strong> Lead scout, East tower balcony</li>
+              <li><strong>IND_Jonathan:</strong> Hold North dip entrance (DBS/SMG)</li>
+              <li><strong>IND_Zgod:</strong> Rear anchor, ridge vehicle retreat</li>
+              <li><strong>IND_Clutch:</strong> Support utility, East slope smokes</li>
+            </ul>
+            <p class="replay-footnote">Tactical Notes: Park Dacia + Coupe in def-hull cover before Phase 4 shift.</p>
+          </div>
+
+          <div class="pd-panel">
+            <h3>Match Telemetry Comparison</h3>
+            <div class="scrim-row"><span>Rotation Speed vs Lobby Avg</span><strong class="cherry-text">+18% Faster</strong></div>
+            <div class="scrim-row"><span>Engagement Win Rate</span><strong>68%</strong></div>
+            <div class="scrim-row" style="border-bottom:none"><span>Early Utility Expenditure</span><strong class="cherry-text">22% (Optimal)</strong></div>
+          </div>
+        </div>
+
+        <!-- Center: Tactical Map Board & Phase Timeline -->
+        <div class="pd-panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px">
+            <h3 style="margin-bottom:0">Tactical Map Board &amp; Strats</h3>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="fb-star active" data-strat-phase="Phase 1 (0:00)">P1</button>
+              <button type="button" class="fb-star" data-strat-phase="Phase 2 (3:40)">P2</button>
+              <button type="button" class="fb-star" data-strat-phase="Phase 3 (7:10)">P3</button>
+              <button type="button" class="fb-star" data-strat-phase="Phase 4 (11:00)">P4</button>
+              <button type="button" class="fb-star" data-strat-phase="Phase 5 (14:30)">P5</button>
+            </div>
+          </div>
+          <div class="pd-map-box" style="height:370px">
+            <img src="assets/erangel-heatmap.jpg" alt="Tactical Erangel Map" loading="lazy" decoding="async" />
+            <div class="map-overlay-tag" style="top:16px;left:16px">DROP ZONE: Pochinki Ridge (Survivability: 84%)</div>
+            <div class="map-overlay-tag" style="top:54%;left:32%;border-color:#ff3b56" id="phaseOverlayTag">Phase 3 (7:10): Hold Compound 3A (2-2 Split)</div>
+            <div class="map-overlay-tag" style="bottom:16px;right:16px">Avoid Rozhok Ridge Ambush · High-Risk Choke</div>
+          </div>
+        </div>
+
+        <!-- Right: Squad Review + Team Chemistry + Action Items -->
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div class="pd-panel">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+              <h3 style="margin-bottom:0">Squad Review &amp; Chemistry</h3>
+              <strong class="cherry-text" id="stratChemScore">78/100</strong>
+            </div>
+            <div id="stratRosterMini"></div>
+          </div>
+
+          <div class="pd-panel">
+            <h3>Coach Action Items &amp; Drills</h3>
+            <div class="memory-list">
+              <div class="mem-item"><strong>Assign Drill:</strong> Phase 3 Edge Entry Rotation (Viper &amp; Jonathan)</div>
+              <div class="mem-item"><strong>Review Video:</strong> 14m 20s — Compound split vs Team Soul</div>
+              <div class="mem-item"><strong>Practice Topic:</strong> Under-fire vehicle dismount cover (30 min)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-row">
+        <a href="/" class="brand">
+          <svg class="brand-crest" viewBox="0 0 46 42" fill="none">
+            <path d="M23 4.5L34 8.8V19.6C34 26.9 29.2 32.8 23 35.8C16.8 32.8 12 26.9 12 19.6V8.8L23 4.5Z" fill="#14090c" stroke="url(#crestGrad)" stroke-width="1.7" />
+            <path d="M17.2 23.2L23 13.5L28.8 23.2L23 20.2L17.2 23.2Z" fill="#ff3b56" />
+          </svg>
+          <div class="brand-wordmark">
+            <div class="brand-title">ESPORTS<span class="brand-iq">IQ</span></div>
+            <div class="brand-sub"><span class="brand-bar brand-bar-l"></span><span class="brand-india">INDIA</span><span class="brand-bar brand-bar-r"></span></div>
+          </div>
+        </a>
+        <div class="footer-quick-nav">
+          <a href="/player-dashboard">Player Dashboard</a>
+          <a href="/live-intelligence">Live Match</a>
+          <a href="/ai-coach">AI Coach</a>
+          <a href="/coach-strategy">Coach Strategy</a>
+          <a href="/login">Login / Register</a>
+        </div>
+      </div>
+      <nav class="footer-legal-links" aria-label="Legal and Policy Links">
+        <a href="https://terms.krafton.com/en/terms_of_service/bgmi" target="_blank" rel="noopener noreferrer">TERMS OF SERVICE</a>
+        <a href="https://terms.krafton.com/en/privacy_policy/bgmi" target="_blank" rel="noopener noreferrer">PRIVACY POLICY</a>
+        <a href="https://terms.krafton.com/en/rules_of_conduct/bgmi" target="_blank" rel="noopener noreferrer">RULES OF CONDUCT</a>
+        <a href="https://terms.krafton.com/en/content_creation_guideline/bgmi" target="_blank" rel="noopener noreferrer">CONTENT CREATION GUIDELINE</a>
+        <a href="https://terms.krafton.com/en/home_terms_of_service/bgmi" target="_blank" rel="noopener noreferrer">HOME TERMS OF SERVICE</a>
+        <a href="https://terms.krafton.com/en/wow_terms_of_service/bgmi" target="_blank" rel="noopener noreferrer">WOW TERMS OF SERVICE</a>
+        <a href="https://terms.krafton.com/en/official_community_privacy/bgmi" target="_blank" rel="noopener noreferrer">OFFICIAL COMMUNITY POLICY</a>
+      </nav>
+      <div class="footer-copyright">
+        <p>© 2026 KRAFTON, Inc. All rights reserved.</p>
+        <p class="footer-independent">EsportsIQ India is an independent esports intelligence platform and is not affiliated with or endorsed by KRAFTON, Inc.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookie Notice" hidden>
+    <div class="cookie-inner">
+      <p>This website uses cookies for site navigation, analysis, and marketing. Please visit our <a href="https://terms.krafton.com/en/privacy_policy/bgmi" target="_blank" rel="noopener noreferrer">Privacy Policy</a> to learn more.</p>
+      <div class="cookie-actions">
+        <button type="button" class="btn-secondary-glass cookie-btn" id="cookieDismissBtn">Close</button>
+        <button type="button" class="btn-primary-gradient cookie-accept-btn" id="cookieAcceptBtn">Accept</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/vendor/three/three.min.js"></script>
+  <script src="/vendor/vanta/vanta.net.min.js"></script>
+  <script src="shared.js?v=15"></script>
+  <script src="coach-strategy.js?v=7"></script>
+</body>
+</html>

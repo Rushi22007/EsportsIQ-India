@@ -1,0 +1,92 @@
+services:
+  loadbalancer:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./infra/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - api-1
+      - api-2
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/lb-health"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+
+  api-1:
+    build: .
+    environment:
+      NODE_ENV: production
+      PORT: 4173
+      INSTANCE_ID: api-1
+      REDIS_URL: redis://redis:6379
+      DATABASE_URL: postgres://esportsiq:${POSTGRES_PASSWORD:-change_me}@postgres:5432/esportsiq
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-replace_this_with_a_64_char_secret_in_production}
+      API_TIMEOUT_MS: 8000
+    depends_on:
+      - redis
+      - postgres
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4173/api/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+
+  api-2:
+    build: .
+    environment:
+      NODE_ENV: production
+      PORT: 4173
+      INSTANCE_ID: api-2
+      REDIS_URL: redis://redis:6379
+      DATABASE_URL: postgres://esportsiq:${POSTGRES_PASSWORD:-change_me}@postgres:5432/esportsiq
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-replace_this_with_a_64_char_secret_in_production}
+      API_TIMEOUT_MS: 8000
+    depends_on:
+      - redis
+      - postgres
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4173/api/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: esportsiq
+      POSTGRES_USER: esportsiq
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./server/db/schema.postgres.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    restart: unless-stopped
+
+  # Automated daily backup worker (keeps 7 days of compressed dumps)
+  backup:
+    image: postgres:16-alpine
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:-change_me}
+      BACKUP_RETENTION_DAYS: 7
+    volumes:
+      - ./backups:/backups
+      - ./scripts/backup.sh:/backup.sh:ro
+    entrypoint: ["/bin/sh", "-c", "while true; do /bin/sh /backup.sh; sleep 86400; done"]
+    depends_on:
+      - postgres
+    restart: unless-stopped
+
+volumes:
+  redis_data:
+  pg_data:

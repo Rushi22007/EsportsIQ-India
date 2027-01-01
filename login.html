@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login &amp; Profile Access — EsportsIQ India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=15" />
+</head>
+<body>
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-glow-teal"></div>
+    <div id="vanta-bg" class="vanta-layer"></div>
+    <div class="bg-glow-amber"></div>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="crestGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#d5d9e0" />
+        <stop offset="48%" stop-color="#e01e37" />
+        <stop offset="100%" stop-color="#8f1122" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Floating Liquid Glass Navbar -->
+  <header class="site-header liquid-header" id="siteHeader">
+    <div class="container header-inner liquid-nav-shell">
+      <a href="/" class="brand">
+        <svg class="brand-crest" viewBox="0 0 46 42" fill="none">
+          <path d="M23 4.5L34 8.8V19.6C34 26.9 29.2 32.8 23 35.8C16.8 32.8 12 26.9 12 19.6V8.8L23 4.5Z" fill="#14090c" stroke="url(#crestGrad)" stroke-width="1.7" />
+          <path d="M17.2 23.2L23 13.5L28.8 23.2L23 20.2L17.2 23.2Z" fill="#ff3b56" />
+        </svg>
+        <div class="brand-wordmark">
+          <div class="brand-title">ESPORTS<span class="brand-iq">IQ</span></div>
+          <div class="brand-sub"><span class="brand-bar brand-bar-l"></span><span class="brand-india">INDIA</span><span class="brand-bar brand-bar-r"></span></div>
+        </div>
+      </a>
+
+      <nav class="nav-links liquid-nav-links" id="liquidNav">
+        <span class="nav-liquid-pill" id="navLiquidPill" aria-hidden="true"></span>
+        <a href="/">Home</a>
+        <a href="/player-dashboard">Player Dashboard</a>
+        <a href="/ai-coach">AI Coach</a>
+        <a href="/coach-strategy">Coach Strategy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/player-dashboard" class="btn-claim">OPEN DASHBOARD</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container login-split">
+      <!-- Left Showcase Column -->
+      <section class="login-showcase">
+        <svg class="login-crest-lg" viewBox="0 0 46 42" fill="none" aria-hidden="true">
+          <path d="M9.5 31C5.2 26.5 3.6 20 5.4 13.4" stroke="url(#crestGrad)" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M36.5 31C40.8 26.5 42.4 20 40.6 13.4" stroke="url(#crestGrad)" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M23 4.5L34 8.8V19.6C34 26.9 29.2 32.8 23 35.8C16.8 32.8 12 26.9 12 19.6V8.8L23 4.5Z" fill="#14090c" stroke="url(#crestGrad)" stroke-width="1.7" />
+          <path d="M17.2 23.2L23 13.5L28.8 23.2L23 20.2L17.2 23.2Z" fill="#ff3b56" />
+          <path d="M19.8 26.2L23 23.8L26.2 26.2L23 29.2L19.8 26.2Z" fill="#d4d8df" />
+        </svg>
+
+        <h1 class="hero-headline" style="text-align:center">
+          <span class="headline-line">PLAY BETTER.</span>
+          <span class="headline-line">ANALYZE SMARTER.</span>
+          <span class="headline-line headline-gradient" style="font-size:18px;letter-spacing:0.04em;margin-top:8px">WELCOME BACK TO INDIA'S ESPORTS INTELLIGENCE ENGINE</span>
+        </h1>
+
+        <div class="login-telemetry-row">
+          <div class="login-tele-card">
+            <span>LIVE SCRIM TELEMETRY</span>
+            <strong>Connected</strong>
+          </div>
+          <div class="login-tele-card">
+            <span>AI COACH READY</span>
+            <strong>14 New Scrim Reports</strong>
+          </div>
+          <div class="login-tele-card">
+            <span>PLAYER TIER</span>
+            <strong>Pro-Squad / Master Verified</strong>
+          </div>
+        </div>
+
+        <p class="hero-description" style="text-align:center;margin-bottom:8px">
+          Access your match telemetry, 6-agent AI coaching insights, and verified competitive stats.
+        </p>
+        <div class="hero-badge">
+          <span class="badge-text">Trusted by 45,000+ Indian Esports Athletes &amp; Underdog Teams</span>
+        </div>
+      </section>
+
+      <!-- Right Auth Card -->
+      <section class="auth-card">
+        <div class="modal-tabs" id="authModeTabs">
+          <button type="button" class="modal-tab active" data-auth-mode="login">Login to Profile</button>
+          <button type="button" class="modal-tab" data-auth-mode="register">Create Your Profile</button>
+        </div>
+
+        <h2 class="modal-title" id="authTitle">Login to Your Profile</h2>
+
+        <button type="button" class="oauth-btn" id="demoPlayerFillBtn">Quick Fill Demo Player (IND_Slayer)</button>
+        <button type="button" class="oauth-btn" id="demoAdminFillBtn">Quick Fill Demo Admin</button>
+
+        <div class="auth-divider">OR LOGIN WITH EMAIL</div>
+
+        <form class="modal-form" id="authForm">
+          <div class="form-group" id="ignFieldGroup" hidden>
+            <label for="authIgn">In-Game Name (IGN)</label>
+            <input type="text" id="authIgn" placeholder="e.g. IND_Viper" />
+          </div>
+
+          <div class="form-group">
+            <label for="authEmail">Email Address</label>
+            <input type="email" id="authEmail" placeholder="e.g. slayer@esportsiq.in" required />
+          </div>
+
+          <div class="form-group">
+            <label for="authPassword">Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="authPassword" placeholder="Enter password" required />
+              <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password">👁</button>
+            </div>
+          </div>
+
+          <p class="modal-error" id="authError" hidden></p>
+
+          <button type="submit" class="btn-primary-gradient modal-submit" id="authSubmitBtn">
+            ACCESS DASHBOARD →
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-row">
+        <a href="/" class="brand">
+          <svg class="brand-crest" viewBox="0 0 46 42" fill="none">
+            <path d="M23 4.5L34 8.8V19.6C34 26.9 29.2 32.8 23 35.8C16.8 32.8 12 26.9 12 19.6V8.8L23 4.5Z" fill="#14090c" stroke="url(#crestGrad)" stroke-width="1.7" />
+            <path d="M17.2 23.2L23 13.5L28.8 23.2L23 20.2L17.2 23.2Z" fill="#ff3b56" />
+          </svg>
+          <div class="brand-wordmark">
+            <div class="brand-title">ESPORTS<span class="brand-iq">IQ</span></div>
+            <div class="brand-sub"><span class="brand-bar brand-bar-l"></span><span class="brand-india">INDIA</span><span class="brand-bar brand-bar-r"></span></div>
+          </div>
+        </a>
+        <div class="footer-quick-nav">
+          <a href="/player-dashboard">Player Dashboard</a>
+          <a href="/live-intelligence">Live Match</a>
+          <a href="/ai-coach">AI Coach</a>
+          <a href="/coach-strategy">Coach Strategy</a>
+          <a href="/login">Login / Register</a>
+        </div>
+      </div>
+      <nav class="footer-legal-links" aria-label="Legal and Policy Links">
+        <a href="https://terms.krafton.com/en/terms_of_service/bgmi" target="_blank" rel="noopener noreferrer">TERMS OF SERVICE</a>
+        <a href="https://terms.krafton.com/en/privacy_policy/bgmi" target="_blank" rel="noopener noreferrer">PRIVACY POLICY</a>
+        <a href="https://terms.krafton.com/en/rules_of_conduct/bgmi" target="_blank" rel="noopener noreferrer">RULES OF CONDUCT</a>
+        <a href="https://terms.krafton.com/en/content_creation_guideline/bgmi" target="_blank" rel="noopener noreferrer">CONTENT CREATION GUIDELINE</a>
+        <a href="https://terms.krafton.com/en/home_terms_of_service/bgmi" target="_blank" rel="noopener noreferrer">HOME TERMS OF SERVICE</a>
+        <a href="https://terms.krafton.com/en/wow_terms_of_service/bgmi" target="_blank" rel="noopener noreferrer">WOW TERMS OF SERVICE</a>
+        <a href="https://terms.krafton.com/en/official_community_privacy/bgmi" target="_blank" rel="noopener noreferrer">OFFICIAL COMMUNITY POLICY</a>
+      </nav>
+      <div class="footer-copyright">
+        <p>© 2026 KRAFTON, Inc. All rights reserved.</p>
+        <p class="footer-independent">EsportsIQ India is an independent esports intelligence platform and is not affiliated with or endorsed by KRAFTON, Inc.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookie Notice" hidden>
+    <div class="cookie-inner">
+      <p>This website uses cookies for site navigation, analysis, and marketing. Please visit our <a href="https://terms.krafton.com/en/privacy_policy/bgmi" target="_blank" rel="noopener noreferrer">Privacy Policy</a> to learn more.</p>
+      <div class="cookie-actions">
+        <button type="button" class="btn-secondary-glass cookie-btn" id="cookieDismissBtn">Close</button>
+        <button type="button" class="btn-primary-gradient cookie-accept-btn" id="cookieAcceptBtn">Accept</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/vendor/three/three.min.js"></script>
+  <script src="/vendor/vanta/vanta.net.min.js"></script>
+  <script src="shared.js?v=15"></script>
+  <script src="login.js?v=7"></script>
+</body>
+</html>

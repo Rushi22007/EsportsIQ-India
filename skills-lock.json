@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "skills": {
+    "3d-website-builder": {
+      "source": "motionsites-ai/claude-skill",
+      "sourceType": "github",
+      "skillPath": "plugins/motionsites-web-builder/skills/3d-website-builder/SKILL.md",
+      "computedHash": "54ab699b6593351463a4c9ff3b888c41667c4adeb8c8be1a2692b95d25a1eaa3"
+    },
+    "cinematic-scroll-websites": {
+      "source": "motionsites-ai/claude-skill",
+      "sourceType": "github",
+      "skillPath": "plugins/motionsites-web-builder/skills/cinematic-scroll-websites/SKILL.md",
+      "computedHash": "e64506de9dbf3c39192adcf980d54dc38cc8d9a2311099e72c974098ef4f3a9c"
+    },
+    "motionsites-web-builder": {
+      "source": "motionsites-ai/claude-skill",
+      "sourceType": "github",
+      "skillPath": "plugins/motionsites-web-builder/skills/motionsites-web-builder/SKILL.md",
+      "computedHash": "6aa7bd34bbd78b165ae31ff5673155eb90e3b2163ac11599d87cabf0606bc9d9"
+    }
+  }
+}
